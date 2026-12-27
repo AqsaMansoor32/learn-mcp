@@ -1,0 +1,17 @@
+Unauthenticated request: 401 + discovery challenge
+Protected resource metadata: PASS
+Alice: PASS OAuth sign-in, company selection, consent, PKCE token
+Bob: PASS OAuth sign-in, company selection, consent, PKCE token
+Live company isolation tools and resources: PASS
+Test note removed. Demo accounts remain for the dedicated step.
+
+After the exact ChatGPT signing-key URL was added to the CIMD allowlist:
+- Typecheck, 15/15 tests and redeployment passed.
+- Unauthenticated MCP request still returns HTTP 401.
+- Actual ChatGPT CIMD client ID with S256 PKCE and its published callback returned HTTP 302 to /sign-in (no OAuth error). This is a discovery/authorize-start check, not proof of a ChatGPT user completing sign-in.
+
+Actual ChatGPT OAuth custom MCP connector (Stockroom Auth Step 04), 27 December:
+- User completed demo sign-in and consent for the official ChatGPT CIMD client.
+- ChatGPT created fictional North Branch note; actual screenshot saved as chatgpt.png.
+- Connected MCP list_notes and get_note returned that note and exact body.
+- Connected list_company_members returned one administrator in the selected company.

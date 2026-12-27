@@ -1,0 +1,49 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> typecheck
+> cf workers types && tsc
+
+{
+  "path": ".cloudflare/types/index.d.ts"
+}
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> vp test
+
+
+ RUN  v5.1.2 step-04-auth
+
+
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  13:40:11
+   Duration  7.48s (transform 51%, tests 26%, import 22%, worker 1%)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> cf build
+
+├  Build
+│  Delegating to vp build
+transforming...
+✓ 780 modules transformed.
+rendering chunks...
+computing gzip size...
+.cloudflare/output/v1/workers/default/bundle/assets/kysely-adapter-ZMX06n6g.js                    0.08 kB │ gzip:   0.09 kB
+.cloudflare/output/v1/workers/default/bundle/assets/compiled-query-Cc1yPgUw.js                    0.44 kB │ gzip:   0.30 kB │ map:     1.32 kB
+.cloudflare/output/v1/workers/default/bundle/assets/sqlite-adapter-CnGFDYyx.js                    1.91 kB │ gzip:   0.76 kB │ map:     3.80 kB
+.cloudflare/output/v1/workers/default/bundle/assets/node-sqlite-dialect-vm3rBb2H.js               3.14 kB │ gzip:   1.09 kB │ map:     5.48 kB
+.cloudflare/output/v1/workers/default/bundle/assets/bun-sqlite-dialect-C1xgdqho-CQsYK3UU.js       3.15 kB │ gzip:   1.10 kB │ map:     5.48 kB
+.cloudflare/output/v1/workers/default/bundle/assets/d1-sqlite-dialect-CFQyWgtB-yortCs2q.js        5.25 kB │ gzip:   1.75 kB │ map:     9.11 kB
+.cloudflare/output/v1/workers/default/bundle/assets/schema-check-vDn0IQXx.js                     11.06 kB │ gzip:   3.76 kB │ map:    16.39 kB
+.cloudflare/output/v1/workers/default/bundle/assets/dist-DeWDkwHU.js                             15.81 kB │ gzip:   4.45 kB │ map:    26.23 kB
+.cloudflare/output/v1/workers/default/bundle/assets/factory-CjMhx5_8.js                          45.37 kB │ gzip:   9.09 kB │ map:    79.56 kB
+.cloudflare/output/v1/workers/default/bundle/assets/dist-DDizLpb1.js                            228.12 kB │ gzip:  41.39 kB │ map:   446.23 kB
+.cloudflare/output/v1/workers/default/bundle/assets/get-id-field-BZPNbi4z.js                    259.31 kB │ gzip:  61.03 kB │ map:   643.85 kB
+.cloudflare/output/v1/workers/default/bundle/assets/sqlite-introspector-DeY-XxNH-DKd-T4Hr.js    281.80 kB │ gzip:  47.87 kB │ map:   540.52 kB
+.cloudflare/output/v1/workers/default/bundle/index.js                                         2,101.98 kB │ gzip: 493.25 kB │ map: 3,663.54 kB
+
+✓ built in 275ms
+◆  Build complete
