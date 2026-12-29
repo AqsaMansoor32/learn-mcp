@@ -33,13 +33,13 @@ This step copies Step 03's tools, resources and prompt into a separate Worker. I
 - Live endpoint: a request without a token returned 401 and the protected resource discovery challenge. Metadata identified the correct /mcp resource.
 - Two fictional test users in separate companies completed the live OAuth authorization-code flow with PKCE, sign-in, company selection and consent. A note created under one user was readable by that user only, and the second user was denied both read and delete. The read-only resource was isolated too. The test note was removed; see `live-test-results.txt`. DCR was used for this independent test. An independent authorization request using ChatGPT's actual CIMD client ID successfully redirected to /sign-in. Aqsa's subsequent real ChatGPT connection and tool calls verified the host's token exchange, sign-in and authenticated notes access.
 - The initial private plugin package did not expose tools to the ChatGPT chat. The custom MCP server route, named Stockroom Auth Step 04, succeeded with ChatGPT's CIMD client. Aqsa completed the demo-account sign-in, company selection and consent (openid, email, profile, offline_access, mcp:tools). ChatGPT created the fictional North Branch note with body Review sample inventory on Monday (actual screenshot: `chatgpt.png`). The assistant independently used the same connected app to list and read that exact note and verified the admin-only company membership listing returned one admin. No real customer data was used. Claude custom connector availability was blocked on the free plan in earlier steps; Step 04 uses ChatGPT and the independent live OAuth tests without claiming a Claude pass.
-- The recorded milestone defence remains pending. Do not mark Step 04 complete until the defence and final reflection are reviewed.
+- The milestone defence was recorded in my own voice and is available below. The final 4:57 recording has been checked for access without sign-in.
 
 ## Milestone 1 project defence
-Defence video link: pending learner recording and review.
+Defence video (4 minutes 57 seconds): [Watch the Step 04 project defence](https://drive.google.com/file/d/1enF9rcqGYsktZBreEfUKIrNp8r3a68a2/view?usp=sharing).
 
-## Reflection (draft for learner review)
+## Reflection
 
-- **What I learned:** I learned how OAuth proves the caller's identity, and how the company and user IDs keep private notes separate.
+- **What I learned:** I learned the difference between authentication and authorization, and how OAuth permissions and verified company and user IDs keep private notes separate.
 - **What was hard and how I got past it:** Getting the authenticated ChatGPT connection working was difficult. We checked the limited Cloudflare permissions, fixed the ChatGPT signing-key allowlist, and used the custom MCP connector with OAuth.
 - **What I will learn next on my own:** I want to learn how to use a real business database with an MCP server.
