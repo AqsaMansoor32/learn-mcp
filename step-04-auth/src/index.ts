@@ -261,10 +261,8 @@ const handler = createMcpHandler(({ authInfo }) => {
 			};
 			// One KV key per note, so listing never depends on Worker memory.
 			await env.NOTES.put(noteKey(principal, note.id), JSON.stringify(note));
-			// Publish to the handler's in-process bus. Only clients with an open
-			// subscriptions/listen stream on this handler (same isolate) hear it;
-			// the step 03 demo runs one local Worker, so that is enough here.
-			handler.notify.resourcesChanged();
+			// Do not broadcast another tenant's activity through the global
+			// resource change notifier. Clients reread their own resources.
 			return {
 				content: [{ type: "text", text: `Created note "${note.title}" with ID ${note.id}.` }],
 				structuredContent: { note },
@@ -301,8 +299,7 @@ const handler = createMcpHandler(({ authInfo }) => {
 				);
 			}
 			await env.NOTES.delete(noteKey(principal, id));
-			// The resource list changed, so tell same-handler listeners.
-			handler.notify.resourcesChanged();
+			// Do not broadcast resource-list changes across tenants.
 			return {
 				content: [
 					{
