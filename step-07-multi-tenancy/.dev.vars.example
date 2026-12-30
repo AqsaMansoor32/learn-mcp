@@ -1,0 +1,13 @@
+# Generate a unique secret of at least 32 characters for local development.
+# Copy to .dev.vars (gitignored). Never reuse a password or production secret.
+BETTER_AUTH_SECRET=replace-with-a-new-random-secret
+
+# Migration owner connection URL, in .dev.vars only. Never paste into chat.
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require
+
+# Set STOCKROOM_DEV_DATABASE_URL in your shell for cf dev (restricted connector, dev branch).
+# Use the production Hyperdrive binding only for deployed requests.
+
+# Second independent database owner connection, used only by db:migrate:all.
+ENTERPRISE_DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require
+# Set ENTERPRISE_DEV_DATABASE_URL in your shell for the dedicated local connector.
