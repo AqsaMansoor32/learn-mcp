@@ -1,0 +1,13 @@
+30 December 2026 — local tests
+Typecheck: passed
+Worker tests: 13/13 passed
+Build: passed
+PASS role checks, forced RLS on ten tables, no TRUNCATE, no schema creation or reachable security-definer functions
+PASS paging, filters, summary by month/product/customer and distinct tenant totals
+PASS data matrix: all ten protected tables, runtime staging denied, outsider writes rejected
+PASS planted outside-transaction bug caught by expected positive result
+PASS atomic create_order, copied catalog price, missing product and rollback after write
+PASS planted permissive WITH CHECK caught by rejected-write assertion
+PASS missing company filter masked by RLS but caught by bypass query check; original query passes
+PASS bypass-role checks for summary, lookup, and explicit tenant inserts; disposable transaction rolled back
+All real Postgres checks passed.

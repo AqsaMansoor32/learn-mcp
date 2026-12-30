@@ -1,0 +1,17 @@
+30 December 2026 — Neon Step 06 and Step 06-dev
+Separate branches created from the Step 05 dev fixture.
+Migration 005_row_security.sql applied first on dev then on step-06.
+SHA256 249cf59389a10f77219af886c19d061faa018389510e1899f43476c79e628da7
+Both SQL-created roles have rolbypassrls=false, rolsuper=false, rolcreaterole=false, rolcreatedb=false.
+All 10 business/staging tables have both relrowsecurity and relforcerowsecurity.
+Restricted runtime role: SELECT normalized tables, INSERT orders/items; no TRUNCATE or CREATE.
+Forced owner transaction: no tenant = 0; demo-company = 48 orders, PKR 350216.00.
+Hyperdrive origin request dry-run accepted caching.disabled=true.
+D1 auth DB: ce4caa66-16fd-40a9-bea2-bc14f586f877, local and remote migration succeeded.
+Hyperdrive: 766f033fcae34a2fbea2b981a9efb503, caching disabled. Worker version 4eaaf666-7c04-48e3-9a2b-a3b39db5e558.
+Live OAuth authorization-code flow succeeded twice, unauthenticated HTTP 401.
+Seeded fictional Alice: 48 orders, 376 units, PKR 350216.00; Bob empty.
+Pagination: two pages, 3 distinct orders each.
+Created fictional order with P01 x2: PKR 1300.00, Alice count 49; Bob count 0.
+Bob create using inaccessible customer/product: not found; forged orgId rejected.
+All live Hyperdrive/OAuth tests passed. Learner screenshots verified: pagination, monthly sales, approval before writing, successful fictional order for PKR 1300.00. Live summary after order: 49 orders, 378 units, PKR 351516.00.
