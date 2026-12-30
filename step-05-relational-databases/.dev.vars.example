@@ -1,0 +1,6 @@
+# Generate a unique secret of at least 32 characters for local development.
+# Copy to .dev.vars (gitignored). Never reuse a password or production secret.
+BETTER_AUTH_SECRET=replace-with-a-new-random-secret
+
+# Set the dev branch connection string in .dev.vars only. Never paste into chat.
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require

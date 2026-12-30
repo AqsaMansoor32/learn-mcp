@@ -1,0 +1,12 @@
+29 December 2026
+npm run typecheck: passed
+npm test: 2 test files, 13/13 passed
+npm run test:db: real temporary PostgreSQL 18.7:
+PASS four numbered migrations; idempotent re-run and seeding
+PASS 95 flat rows -> 96 atomic lines and 48 orders
+PASS all ten fixed queries; empty-company results
+PASS equal flat and normalized revenue; conflicting city
+PASS historical prices after catalog-price change; distinct company totals
+PASS composite foreign keys, CHECK and read-only transaction
+PASS reproduced flat insert/delete anomalies with rollback
+npm run deploy: build passed, dedicated Worker deployed

@@ -1,0 +1,15 @@
+29 December 2026 — independent hosted OAuth and MCP verification
+Endpoint: https://learn-mcp-step-05.aqsa-mansooor001.workers.dev/mcp
+Unauthenticated: HTTP 401
+Two synthetic accounts in different fictional companies completed OAuth authorization-code flow.
+describe_schema: five normalized tables, compound primary/foreign keys.
+Seeded company sales_summary: 48 orders, 4 customers, 376 units, PKR 350216.00.
+Unseeded separate company sales_summary: 0 orders, 0 customers, 0 units, PKR 0.
+Attempt passing another company orgId: input validation error (unrecognized key).
+compare_designs: North Branch (C01), old cities Karachi and Lahore, current city Lahore. 95 flat rows; 1 packed row. Normalized city revenue: Islamabad 99516, Gujranwala 96446, Karachi 82750, Lahore 71504.
+Neon reader privilege test: SELECT true; INSERT false.
+All ten fixed queries run against the live Neon branch.
+30 December 2026 — actual learner OAuth connector verified.
+Authenticated demo-company summary: 48 orders, 4 customers, 376 units, PKR 350216.00.
+Schema and spreadsheet comparison returned expected results.
+Actual ChatGPT client asked to explain relationships and report total sales/order count: PKR 350216.00 and 48 orders, screenshot chatgpt.png.
